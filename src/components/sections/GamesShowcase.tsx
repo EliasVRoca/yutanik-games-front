@@ -1,44 +1,41 @@
 import { games } from '../../data/games'
-import Card from '../ui/Card'
-import Badge from '../ui/Badge'
+import Button from '../ui/Button'
 import SectionHeading from '../ui/SectionHeading'
 import RevealOnScroll from '../animation/RevealOnScroll'
 
 export default function GamesShowcase() {
   return (
     <section id="juegos-insignia" className="scroll-mt-24">
-      <SectionHeading eyebrow="Nuestro catálogo" title="Juegos insignia" />
-      <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+      <SectionHeading title="Juegos insignia" />
+      <div className="space-y-16 md:space-y-24">
         {games.map((game, index) => (
-          <RevealOnScroll key={game.id} delay={index * 120}>
-            <Card className="flex h-full flex-col gap-4">
-              <div className="aspect-video overflow-hidden rounded-lg">
-                {game.image ? (
-                  <img
-                    src={game.image}
-                    alt={game.title}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                  />
-                ) : (
-                  <div aria-hidden="true" className="h-full w-full bg-linear-to-br from-accent/30 via-blue-900 to-black" />
-                )}
+          <RevealOnScroll key={game.id}>
+            <article className="group grid items-center gap-6 md:grid-cols-12 md:gap-10">
+              <div className={`cut-corners aspect-video overflow-hidden bg-surface md:col-span-7 ${index % 2 ? 'md:order-last' : ''}`}>
+                <img
+                  src={game.image}
+                  alt=""
+                  loading="lazy"
+                  className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+                />
               </div>
-              <div className="flex items-center justify-between gap-3">
-                <h3 className="font-display text-xl font-bold text-white">{game.title}</h3>
-                <Badge>{game.genre}</Badge>
+              <div className="md:col-span-5">
+                <p className="font-display text-sm font-bold text-accent">{game.genre}</p>
+                <h3 className="mt-2 font-display text-3xl font-black uppercase leading-tight text-white lg:text-4xl">
+                  {game.title}
+                </h3>
+                <p className="mt-4 text-lg text-slate-400">{game.description}</p>
+                <ul className="mt-6 flex flex-wrap gap-3">
+                  {game.stores.map((store) => (
+                    <li key={store.name}>
+                      <Button href={store.url} variant="ghost" className="px-4 py-2">
+                        {store.name}
+                      </Button>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <p className="flex-1 text-sm text-slate-400">{game.description}</p>
-              <ul className="flex flex-wrap gap-3">
-                {game.stores.map((store) => (
-                  <li key={store.name}>
-                    <a href={store.url} className="text-xs text-accent hover:underline">
-                      {store.name}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </Card>
+            </article>
           </RevealOnScroll>
         ))}
       </div>

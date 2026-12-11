@@ -1,41 +1,48 @@
 import { games } from '../../data/games'
 import { communities } from '../../data/community'
-import Card from '../ui/Card'
 import SectionHeading from '../ui/SectionHeading'
-import RevealOnScroll from '../animation/RevealOnScroll'
 
 export default function Community() {
   return (
     <section id="comunidad" className="scroll-mt-24">
       <SectionHeading
-        eyebrow="Únete"
         title="Comunidades"
         description="Cada juego tiene su propio espacio para jugar, compartir y pedir ayuda."
       />
-      <div className="grid gap-10">
-        {games.map((game) => {
-          const links = communities.filter((link) => link.gameId === game.id)
-          if (links.length === 0) return null
+      <ul className="grid gap-4 md:grid-cols-3">
+        {communities.map((link) => {
+          const game = games.find((item) => item.id === link.gameId)
           return (
-            <div key={game.id}>
-              <h3 className="mb-4 font-display text-xl font-bold text-white">{game.title}</h3>
-              <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-                {links.map((link, index) => (
-                  <RevealOnScroll key={`${link.url}-${link.name}`} delay={index * 120}>
-                    <a href={link.url} target="_blank" rel="noreferrer" className="block h-full">
-                      <Card className="h-full">
-                        <p className="text-xs uppercase tracking-widest text-accent">{link.platform}</p>
-                        <h4 className="mt-2 text-lg font-semibold text-white">{link.name}</h4>
-                        <p className="mt-1 text-sm text-slate-400">{link.members}</p>
-                      </Card>
-                    </a>
-                  </RevealOnScroll>
-                ))}
-              </div>
-            </div>
+            <li key={`${link.gameId}-${link.name}`}>
+              <a
+                href={link.url}
+                target="_blank"
+                rel="noreferrer"
+                className="group block bg-white/15 p-px outline-offset-2 transition hover:bg-accent focus-visible:outline-2 focus-visible:outline-white cut-corners"
+              >
+                <span className="cut-corners relative flex min-h-72 flex-col justify-end overflow-hidden bg-surface p-6">
+                  {game && (
+                    <img
+                      src={game.image}
+                      alt=""
+                      loading="lazy"
+                      className="absolute inset-0 h-full w-full object-cover opacity-45 transition duration-500 group-hover:opacity-70"
+                    />
+                  )}
+                  <span className="absolute inset-0 bg-linear-to-t from-surface via-surface/60 to-transparent" />
+                  <span className="relative">
+                    <span className="block font-display text-2xl font-black uppercase leading-tight text-white">
+                      {game?.title}
+                    </span>
+                    <span className="mt-3 block font-semibold text-accent">{link.name}</span>
+                    <span className="block text-sm text-slate-300">{link.members}</span>
+                  </span>
+                </span>
+              </a>
+            </li>
           )
         })}
-      </div>
+      </ul>
     </section>
   )
 }

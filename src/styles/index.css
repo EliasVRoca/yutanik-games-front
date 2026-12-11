@@ -28,15 +28,34 @@
   50% { box-shadow: 0 0 24px 2px rgb(34 211 238 / 0.35); }
 }
 
-@keyframes ken-burns {
-  from { transform: scale(1); }
-  to { transform: scale(1.08); }
+@keyframes hero-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@layer components {
+  .hero-enter {
+    animation: fade-in-up 0.7s ease-out both;
+  }
+  .hero-outline {
+    color: transparent;
+    -webkit-text-stroke: 2px var(--color-accent);
+    paint-order: stroke fill;
+  }
+  /* Esquinas cortadas: la forma común de paneles e imágenes. */
+  .cut-corners {
+    clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+  }
+  .hero-progress {
+    animation: hero-progress 6s linear both;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
