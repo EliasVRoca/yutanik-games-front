@@ -5,6 +5,7 @@ export const siteInfo = {
   tagline: 'Desarrollamos mundos de combate espacial.',
   location: 'Santa Cruz de la Sierra, Santa Cruz, Bolivia',
   email: 'contacto@yutanik-games.example',
+  claimsEmail: 'reclamos@yutanik-games.example',
 }
 
 export const navItems: NavItem[] = [
@@ -12,6 +13,7 @@ export const navItems: NavItem[] = [
   { label: 'Noticias', href: '#noticias' },
   { label: 'Comunidad', href: '#comunidad' },
   { label: 'Soporte', href: '#soporte' },
+  { label: 'Reclamos', href: '#reclamos' },
   { label: 'Contacto', href: '#contacto' },
 ]
 

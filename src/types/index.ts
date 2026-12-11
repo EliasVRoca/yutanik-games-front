@@ -36,6 +36,11 @@ export interface SupportChannel {
   href: string
 }
 
+export interface ClaimStep {
+  title: string
+  description: string
+}
+
 export interface SocialLink {
   name: string
   url: string
