@@ -4,10 +4,7 @@
     "servers": {
       "github": {
         "type": "remote",
-        "url": "https://api.githubcopilot.com/mcp/",
-        "headers": {
-          "Authorization": "Bearer {file:~/.secrets/github-token}"
-        }
+        "url": "https://api.githubcopilot.com/mcp/"
       },
       "vercel": {
         "type": "remote",

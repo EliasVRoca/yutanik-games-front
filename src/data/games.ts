@@ -35,7 +35,7 @@ export const games: Game[] = [
     genre: 'Aventura de ciencia ficción',
     description: 'Una campaña épica por un sistema solar en guerra, con decisiones que importan.',
     image: astronautaEva,
-    stores: [{ name: 'Steam', url: '#' }],
+    stores: [{ name: 'Steam', url: '#reclamos' }],
     community: 'Comunidad Starfall en Reddit',
   },
 ]
